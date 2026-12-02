@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPORTVERSE | About Us</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8fb;
+    color: #203b4d;
+    overflow-x: hidden;
+}
+
+.floating-icons {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.float {
+    position: absolute;
+    opacity: 0.12;
+    font-size: 45px;
+    animation: floatAround 9s ease-in-out infinite;
+}
+
+.float:nth-child(1) { top: 15%; left: 5%; }
+.float:nth-child(2) { top: 35%; right: 7%; animation-delay: 2s; }
+.float:nth-child(3) { top: 65%; left: 8%; animation-delay: 4s; }
+.float:nth-child(4) { top: 80%; right: 12%; animation-delay: 1s; }
+.float:nth-child(5) { top: 48%; left: 48%; animation-delay: 3s; }
+.float:nth-child(6) { top: 8%; right: 25%; animation-delay: 5s; }
+
+@keyframes floatAround {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(15deg); }
+}
+
+header {
+    background: #203b4d;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    background: #f28b50;
+    border-radius: 50%;
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.logo h1 {
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+nav {
+    background: #f28b50;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #203b4d;
+    font-weight: bold;
+    margin: 0 13px;
+    font-size: 14px;
+}
+
+nav a:hover { color: white; }
+
+.about-hero {
+    width: 90%;
+    margin: 35px auto;
+    padding: 75px 20px;
+    text-align: center;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #203b4d, #527f91);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-hero::before {
+    content: "🏆";
+    position: absolute;
+    font-size: 150px;
+    opacity: 0.12;
+    right: 5%;
+    top: 10px;
+}
+
+.about-hero h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.about-hero p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.content {
+    width: 86%;
+    max-width: 1100px;
+    margin: 55px auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.section-title span { color: #f28b50; }
+
+.intro {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px #203b4d18;
+    line-height: 1.8;
+    text-align: center;
+    font-size: 15px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.info-card {
+    background: white;
+    padding: 28px;
+    border-radius: 13px;
+    text-align: center;
+    box-shadow: 0 5px 18px #203b4d18;
+    transition: 0.3s;
+}
+
+.info-card:hover { transform: translateY(-7px); }
+
+.info-card .symbol {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.info-card h3 {
+    color: #f28b50;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #536773;
+}
+
+/* TEAM MEMBERS */
+
+.team-section {
+    margin-top: 55px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.member-card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    text-align: center;
+    box-shadow: 0 5px 18px #203b4d18;
+    transition: 0.3s;
+}
+
+.member-card:hover {
+    transform: translateY(-7px);
+}
+
+.member-photo {
+    width: 100%;
+    height: 220px;
+    background: #f5f8fb;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.member-card h3 {
+    color: #f28b50;
+    margin-bottom: 8px;
+}
+
+.member-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #536773;
+}
+
+.mission {
+    margin-top: 55px;
+    background: #203b4d;
+    color: white;
+    padding: 45px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.mission h2 {
+    color: #f28b50;
+    margin-bottom: 15px;
+    font-size: 30px;
+}
+
+.mission p {
+    color: #e1eaf0;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.back-home {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 13px 25px;
+    background: #f28b50;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-home:hover { background: #d96e35; }
+
+footer {
+    background: #172d3b;
+    color: white;
+    margin-top: 60px;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+footer p {
+    color: #aabac4;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+    .info-grid { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .about-hero h2 { font-size: 30px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .intro, .mission { padding: 25px; }
+    .section-title { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating-icons">
+    <div class="float">🏀</div>
+    <div class="float">⚽</div>
+    <div class="float">🏊</div>
+    <div class="float">🎾</div>
+    <div class="float">🏆</div>
+    <div class="float">🏅</div>
+</div>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">🏆</div>
+        <h1>SPORTVERSE</h1>
+    </div>
+</header>
+
+<nav>
+    <a href="sportsverse.html">HOME</a>
+    <a href="sportsverse.html#sports">SPORTS</a>
+    <a href="sportsverse.html#highlights">HIGHLIGHTS</a>
+    <a href="about.html">ABOUT US</a>
+</nav>
+
+<section class="about-hero">
+    <h2>ABOUT SPORTVERSE</h2>
+    <p>Explore. Compete. Inspire.</p>
+    <p>Discover what makes SPORTVERSE a place for every sports fan.</p>
+</section>
+
+<main class="content">
+
+    <h2 class="section-title">WHO <span>WE ARE</span></h2>
+
+    <div class="intro">
+        <p>
+            SPORTVERSE is a sports information website created to share knowledge
+            and celebrate the world of sports. Our goal is to help visitors discover
+            different sports, understand how they are played and learn about the
+            skills, teamwork and dedication behind every game.
+        </p>
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <div class="symbol">🌍</div>
+            <h3>Our Purpose</h3>
+            <p>To make learning about sports interesting, enjoyable and accessible to everyone.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="symbol">🏅</div>
+            <h3>What We Share</h3>
+            <p>Information about swimming, football, basketball, tennis and sporting highlights.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="symbol">🤝</div>
+            <h3>Our Values</h3>
+            <p>We celebrate teamwork, determination, respect, practice and a passion for sports.</p>
+        </div>
+
+    </div>
+
+    <!-- OUR TEAM -->
+    <section class="team-section">
+
+        <h2 class="section-title">OUR <span>TEAM</span></h2>
+
+        <div class="team-grid">
+
+            <!-- MEMBER 1: SHIN KHANT LIN -->
+            <div class="member-card">
+                <div class="member-photo">
+                    <img src="Screenshot 2026-11-27 113948.png"
+                         alt="Shin Khant Lin">
+                </div>
+
+                <h3>Shin Khant Lin</h3>
+                <p>I am a big daddy and my girlfriend is Yan Lin Aung</p>
+            </div>
+
+            <!-- MEMBER 2: SAW THURAIN OO -->
+            <div class="member-card">
+                <div class="member-photo">
+                    <img src="Screenshot 2026-11-27 113622.png"
+                         alt="Saw Thurain Oo">
+                </div>
+
+                <h3>Saw Thurain Oo</h3>
+                <p>I love coding for this group!</p>
+            </div>
+
+            <!-- MEMBER 3: HTET OO WAI YAN -->
+            <div class="member-card">
+                <div class="member-photo">
+                    <img src="photo_2025-10-02_12-17-55.jpg"
+                         alt="Htet Oo Wai Yan">
+                </div>
+
+                <h3>Htet Oo Wai Yan @ Leo</h3>
+                <p>I do nothing, I am just here to enjoy sportverse!</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="mission">
+        <h2>OUR MISSION</h2>
+
+        <p>
+            Our mission is to inspire people to explore the world of sports,
+            appreciate athletes and discover the excitement of being active.
+            Whether you are a beginner or a sports enthusiast, there is always
+            something new to learn and enjoy.
+        </p>
+
+        <a class="back-home" href="sportsverse.html">BACK TO HOMEPAGE</a>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 SPORTVERSE. All Rights Reserved.</p>
+    <p>Designed with passion for sports.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,821 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPORTVERSE | World of Sports</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8fb;
+    color: #203b4d;
+    overflow-x: hidden;
+}
+
+/* FLOATING SPORTS BACKGROUND */
+.floating-icons {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.float {
+    position: absolute;
+    opacity: 0.12;
+    font-size: 45px;
+    animation: floatAround 9s ease-in-out infinite;
+}
+
+.float:nth-child(1) { top: 15%; left: 5%; }
+.float:nth-child(2) { top: 35%; right: 7%; animation-delay: 2s; }
+.float:nth-child(3) { top: 65%; left: 8%; animation-delay: 4s; }
+.float:nth-child(4) { top: 80%; right: 12%; animation-delay: 1s; }
+.float:nth-child(5) { top: 48%; left: 48%; animation-delay: 3s; }
+.float:nth-child(6) { top: 8%; right: 25%; animation-delay: 5s; }
+
+@keyframes floatAround {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(15deg); }
+}
+
+/* HEADER */
+header {
+    background: #203b4d;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    background: #f28b50;
+    border-radius: 50%;
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.logo h1 {
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+/* NAVIGATION */
+nav {
+    background: #f28b50;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #203b4d;
+    font-weight: bold;
+    margin: 0 13px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: white;
+}
+
+/* HERO */
+.hero {
+    width: 90%;
+    margin: 35px auto;
+    padding: 85px 20px;
+    text-align: center;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #203b4d, #527f91);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "🏀";
+    position: absolute;
+    font-size: 150px;
+    opacity: 0.12;
+    right: 5%;
+    top: 10px;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.hero button {
+    background: #f28b50;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 7px;
+    margin-top: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero button:hover {
+    background: #d96e35;
+}
+
+/* SECTION TITLES */
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin: 55px 0 30px;
+}
+
+.section-title span {
+    color: #f28b50;
+}
+
+/* POPULAR SPORTS */
+.sports {
+    width: 90%;
+    margin: auto;
+}
+
+.sports-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.sport-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #203b4d18;
+    transition: 0.3s;
+}
+
+.sport-card:hover {
+    transform: translateY(-8px);
+}
+
+.sport-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+.sport-content {
+    padding: 18px;
+}
+
+.sport-content h3 {
+    color: #f28b50;
+    margin-bottom: 10px;
+}
+
+.sport-content p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* COMMON SPORT SECTION */
+.sport-section {
+    width: 90%;
+    margin: 90px auto;
+}
+
+.sport-section h2 {
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.sport-section p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #536773;
+}
+
+.sport-section ul {
+    padding-left: 20px;
+    margin-top: 18px;
+    line-height: 2;
+}
+
+/* SWIMMING */
+.swimming {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+.swimming img {
+    width: 52%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 12px 12px 0 #c7e3e8;
+}
+
+.swimming-content {
+    flex: 1;
+}
+
+/* FOOTBALL */
+.football {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    background: #eaf1f5;
+    padding: 45px;
+    border-radius: 20px;
+}
+
+.football-content {
+    flex: 1;
+}
+
+.football img {
+    width: 48%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: -12px 12px 0 #f28b50;
+}
+
+/* BASKETBALL */
+.basketball {
+    text-align: center;
+    background: #203b4d;
+    color: white;
+    padding: 55px 8%;
+    border-radius: 22px;
+}
+
+.basketball h2 {
+    color: #f28b50;
+}
+
+.basketball p {
+    color: #e1eaf0;
+}
+
+.basketball img {
+    width: 75%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin: 20px 0;
+}
+
+.basketball ul {
+    display: inline-block;
+    text-align: left;
+}
+
+/* TENNIS */
+.tennis {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.tennis img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 50px 10px 50px 10px;
+}
+
+.tennis-content {
+    background: white;
+    padding: 40px;
+    border-left: 7px solid #f28b50;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #203b4d15;
+}
+
+.sport-symbol {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+/* HIGHLIGHTS */
+.highlights {
+    background: #eaf1f5;
+    padding: 45px 7%;
+    text-align: center;
+    margin-top: 70px;
+}
+
+.highlight-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.highlight {
+    background: white;
+    padding: 25px;
+    width: 230px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #203b4d15;
+}
+
+.highlight h3 {
+    color: #f28b50;
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+footer {
+    background: #172d3b;
+    color: white;
+    margin-top: 60px;
+}
+
+.footer-main {
+    width: 90%;
+    margin: auto;
+    padding: 50px 0;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.3fr;
+    gap: 35px;
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.footer-logo span {
+    color: #f28b50;
+}
+
+.footer-column h3 {
+    color: #f28b50;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.footer-column p {
+    color: #bdcbd3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+    color: #bdcbd3;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.footer-column ul li a:hover {
+    color: #f28b50;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.social-links a {
+    width: 35px;
+    height: 35px;
+    background: #294454;
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: #f28b50;
+    transform: translateY(-4px);
+}
+
+/* COPYRIGHT */
+.footer-bottom {
+    border-top: 1px solid #3a5260;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p {
+    color: #aabac4;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.footer-bottom a {
+    color: #f28b50;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 850px) {
+    .sports-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .swimming,
+    .football {
+        flex-direction: column;
+    }
+
+    .swimming img,
+    .football img {
+        width: 100%;
+    }
+
+    .tennis {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .sports-container {
+        grid-template-columns: 1fr;
+    }
+
+    .swimming img,
+    .football img,
+    .basketball img {
+        height: 240px;
+    }
+
+    .football {
+        padding: 25px;
+    }
+
+    .tennis-content {
+        padding: 25px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING SPORTS ICONS -->
+<div class="floating-icons">
+    <div class="float">🏀</div>
+    <div class="float">⚽</div>
+    <div class="float">🏊</div>
+    <div class="float">🎾</div>
+    <div class="float">🏆</div>
+    <div class="float">🏅</div>
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">
+        <div class="logo-icon">🏆</div>
+        <h1>SPORTVERSE</h1>
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home">HOME</a>
+    <a href="#sports">SPORTS</a>
+    <a href="#swimming">SWIMMING</a>
+    <a href="#football">FOOTBALL</a>
+    <a href="#basketball">BASKETBALL</a>
+    <a href="#tennis">TENNIS</a>
+    <a href="#highlights">HIGHLIGHTS</a>
+    <a href="about.html">ABOUT US</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <h2>WELCOME TO SPORTVERSE</h2>
+    <p>Explore the exciting world of sports.</p>
+    <p>Discover different sports, learn new skills and celebrate athletes around the world.</p>
+    <button onclick="document.getElementById('sports').scrollIntoView()">
+        EXPLORE SPORTS
+    </button>
+</section>
+
+<!-- POPULAR SPORTS -->
+<section class="sports" id="sports">
+    <h2 class="section-title">POPULAR <span>SPORTS</span></h2>
+
+    <div class="sports-container">
+
+        <!-- SWIMMING GIF -->
+        <div class="sport-card">
+            <img
+                src="https://media1.tenor.com/m/s1ic4yVlt9YAAAAd/swimming-michael-phelps.gif"
+                alt="Michael Phelps butterfly swimming"
+            >
+            <div class="sport-content">
+                <h3>🏊 Swimming</h3>
+                <p>A sport that tests speed, strength and endurance in water.</p>
+            </div>
+        </div>
+
+        <!-- FOOTBALL -->
+        <div class="sport-card">
+            <img src="https://media1.tenor.com/m/_jbfjzeUxEUAAAAd/goal-celebration-lionel-messi.gif" alt="Football">
+            <div class="sport-content">
+                <h3>⚽ Football</h3>
+                <p>A team sport played by millions of people around the world.</p>
+            </div>
+        </div>
+
+        <!-- BASKETBALL -->
+        <div class="sport-card">
+            <img src="https://media1.tenor.com/m/dORLjg48HrQAAAAd/michael-jordan-basketball.gif" alt="Basketball">
+            <div class="sport-content">
+                <h3>🏀 Basketball</h3>
+                <p>A fast-paced game involving teamwork, shooting and dribbling.</p>
+            </div>
+        </div>
+
+        <!-- TENNIS -->
+        <div class="sport-card">
+            <img src="https://media1.tenor.com/m/_Jlh-qaYygEAAAAd/novak-djokovic-tennis.gif" alt="Tennis">
+            <div class="sport-content">
+                <h3>🎾 Tennis</h3>
+                <p>A racket sport that requires accuracy, movement and focus.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SWIMMING -->
+<section class="sport-section swimming" id="swimming">
+
+    <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=1200" alt="Swimming">
+
+    <div class="swimming-content">
+        <div class="sport-symbol">🏊</div>
+        <h2>THE WORLD OF SWIMMING</h2>
+
+        <p>
+            Swimming is a competitive and recreational sport that takes place in water.
+            Swimmers use different techniques to move through the water as quickly and
+            efficiently as possible.
+        </p>
+
+        <ul>
+            <li>Freestyle</li>
+            <li>Backstroke</li>
+            <li>Breaststroke</li>
+            <li>Butterfly</li>
+            <li>Individual Medley</li>
+        </ul>
+    </div>
+</section>
+
+<!-- FOOTBALL -->
+<section class="sport-section football" id="football">
+
+    <div class="football-content">
+        <div class="sport-symbol">⚽</div>
+        <h2>THE BEAUTIFUL GAME</h2>
+
+        <p>
+            Football is one of the most popular sports in the world.
+            Two teams compete to score goals by moving the ball into the
+            opponent's goal.
+        </p>
+
+        <ul>
+            <li>Goalkeeper</li>
+            <li>Defenders</li>
+            <li>Midfielders</li>
+            <li>Forwards</li>
+            <li>Teamwork and strategy</li>
+        </ul>
+    </div>
+
+    <img src="38b1daef88266d79e76c2ea0bbfd567a.gif"> 
+</section>
+
+<!-- BASKETBALL -->
+<section class="sport-section basketball" id="basketball">
+
+    <div class="sport-symbol">🏀</div>
+    <h2>ENTER THE COURT</h2>
+
+    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1200" alt="Basketball">
+
+    <p>
+        Basketball is a competitive team sport where players score points
+        by shooting a ball through the opponent's hoop. It combines speed,
+        coordination, teamwork and skill.
+    </p>
+
+    <ul>
+        <li>Point Guard</li>
+        <li>Shooting Guard</li>
+        <li>Small Forward</li>
+        <li>Power Forward</li>
+        <li>Center</li>
+    </ul>
+</section>
+
+<!-- TENNIS -->
+<section class="sport-section tennis" id="tennis">
+
+    <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=1200" alt="Tennis">
+
+    <div class="tennis-content">
+        <div class="sport-symbol">🎾</div>
+        <h2>THE GAME OF TENNIS</h2>
+
+        <p>
+            Tennis is played between two players or two teams of two.
+            Players use rackets to hit a ball over a net and into the
+            opponent's court.
+        </p>
+
+        <ul>
+            <li>Singles</li>
+            <li>Doubles</li>
+            <li>Forehand</li>
+            <li>Backhand</li>
+            <li>Serve and volley</li>
+        </ul>
+    </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="highlights" id="highlights">
+
+    <h2 class="section-title">SPORTS <span>HIGHLIGHTS</span></h2>
+
+    <div class="highlight-container">
+
+        <div class="highlight">
+            <h3>🏆 Competition</h3>
+            <p>Discover exciting sporting competitions around the world.</p>
+        </div>
+
+        <div class="highlight">
+            <h3>🔥 Performance</h3>
+            <p>Celebrate the dedication and achievements of athletes.</p>
+        </div>
+
+        <div class="highlight">
+            <h3>🤝 Teamwork</h3>
+            <p>Learn how teamwork and determination make a difference.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-main">
+
+        <div class="footer-column">
+            <div class="footer-logo">
+                🏆 SPORT<span>VERSE</span>
+            </div>
+
+            <p>
+                Your destination for the world of sports.
+                Discover different sports, explore athletic skills
+                and celebrate the passion of sports around the world.
+            </p>
+
+            <div class="social-links">
+                <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">IG</a>
+                <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">FB</a>
+                <a href="https://www.youtube.com/" target="_blank" aria-label="YouTube">YT</a>
+                <a href="https://www.tiktok.com/" target="_blank" aria-label="TikTok">TK</a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>QUICK LINKS</h3>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#sports">Popular Sports</a></li>
+                <li><a href="#highlights">Highlights</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>OUR SPORTS</h3>
+            <ul>
+                <li><a href="#swimming">Swimming</a></li>
+                <li><a href="#football">Football</a></li>
+                <li><a href="#basketball">Basketball</a></li>
+                <li><a href="#tennis">Tennis</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>ABOUT SPORTVERSE</h3>
+            <p>Explore. Compete. Inspire.</p>
+            <p>
+                A sports information website created to share
+                knowledge and celebrate the world of sports.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="footer-bottom">
+        <p>
+            © 2026 SPORTVERSE. All Rights Reserved.
+            <br>
+            All images belong to their respective owners.
+        </p>
+
+        <p>Designed with passion for sports.</p>
+
+        <a href="#home">Back to Top ↑</a>
+    </div>
+
+</footer>
+
+</body>
+</html>
+
